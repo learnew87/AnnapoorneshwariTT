@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Annapoorneshwari Billing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+<div id="vAuth" class="auth-wrap noprint">
+  <div class="auth-card">
+    <div class="auth-head">
+      <div class="auth-logo"><img id="authLogo" alt="Annapoorneshwari Tours and Travels"></div>
+      <div>
+        <span class="auth-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Authorized Access
+        </span>
+      </div>
+      <h2>Sign in to Trip Details</h2>
+      <p>Sri Annapoorneshwari Tours &amp; Travels</p>
+    </div>
+    <form id="loginForm" class="auth-body" autocomplete="on">
+      <div id="loginErr" class="auth-err hidden" role="alert"></div>
+      <div class="auth-field">
+        <label for="loginUser">Username</label>
+        <div class="input-ico-wrap">
+          <svg class="ico-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input id="loginUser" type="text" autocomplete="username" placeholder="Enter username" required>
+        </div>
+      </div>
+      <div class="auth-field">
+        <label for="loginPass">Password</label>
+        <div class="input-ico-wrap">
+          <svg class="ico-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input id="loginPass" class="has-eye" type="password" autocomplete="current-password" placeholder="Enter password" required>
+          <button type="button" id="togglePass" class="eye-btn" aria-label="Show password" title="Show / hide password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" id="loginBtn" class="primary auth-submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Sign in
+      </button>
+    </form>
+    <div class="auth-foot">
+      <span>Locks automatically when tab closes</span>
+      <button type="button" id="authThemeBtn" class="link" style="padding:2px 6px;font-size:12px">Switch theme</button>
+    </div>
+  </div>
+</div>
+
+<div id="appShell" class="wrap hidden">
+  <header class="noprint">
+    <div class="logo">
+      <div class="lg"><img id="appLogo" alt="Annapoorneshwari Tours and Travels"></div>
+      <div class="tt">
+        <h1>Trip Details <span class="badge-est">Est. 2006</span></h1>
+      </div>
+    </div>
+    <nav>
+      <button id="nAir" class="air">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+        Airport Transfers
+      </button>
+      <button id="nCal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+        Calendar
+      </button>
+      <button id="nRates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8"/></svg>
+        Companies
+      </button>
+      <button id="nNew" class="primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+        Daily Duty
+      </button>
+      <button id="nList" class="on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg>
+        Duty log
+      </button>
+      <button id="nOut" class="alt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+        Outstation Duty
+      </button>
+      <button id="reportsBtn" type="button" title="Download company trip reports">Reports</button>
+      <button id="themeBtn" class="icon-btn" title="Switch light / dark theme" aria-label="Toggle theme"></button>
+      <button id="secBtn" class="icon-btn" title="Account security &amp; password" aria-label="Account security">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </button>
+      <button id="lockBtn" class="icon-btn" title="Lock &amp; sign out" aria-label="Sign out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <section id="vList">
+    <div class="stats" id="stats"></div>
+    <div class="panel">
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search trip sheet #, company, booking name, vehicle or driver..." aria-label="Search duties">
+        <input id="fm" type="month" aria-label="Filter by month">
+        <select id="fc" aria-label="Filter by company"></select>
+        <button id="clearFilters" class="clear-btn hidden" type="button">Reset</button>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>Trip sheet</th><th>Date &amp; type</th><th>Company / booking</th><th>Vehicle</th><th>Driver</th><th class="n">KM</th><th class="n">Hours</th><th class="n">Amount</th><th class="n">Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="vReports" class="hidden">
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>Trip reports</h2><p class="panel-sub">Choose a company, month, and year to download its trip records as a CSV file.</p></div>
+      </div>
+      <div class="comp-bar report-controls">
+        <div class="cf"><label for="reportCompany">Company</label><select id="reportCompany"></select></div>
+        <div class="cf"><label for="reportMonth">Month</label><select id="reportMonth"></select></div>
+        <div class="cf"><label for="reportYear">Year</label><select id="reportYear"></select></div>
+      </div>
+      <div class="actions" style="justify-content:space-between;margin:18px 0 0">
+        <p id="reportSummary" class="panel-sub" role="status" style="margin:0">Select report filters.</p>
+        <button id="downloadReport" type="button" class="primary">Download CSV</button>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <div class="panel-head">
+        <div><h2>Data backup</h2><p id="backupIntro" class="panel-sub">Export all trips and company rates to JSON, or restore them from a previous backup.</p></div>
+      </div>
+      <div id="backupMsg" class="ok-msg hidden" role="status"></div>
+      <div id="backupErr" class="auth-err hidden" role="alert"></div>
+      <div class="actions" style="justify-content:flex-end;margin:14px 0 0">
+        <button type="button" id="importBackupBtn" class="hidden">Restore JSON backup</button>
+        <input id="backupFile" type="file" accept=".json,application/json" class="hidden" aria-label="Choose a JSON backup file">
+        <button type="button" id="exportBackupBtn" class="primary">Export JSON backup</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="vCal" class="hidden">
+    <div class="panel">
+      <div class="cal-top">
+        <div>
+          <h2>Travel &amp; Duty Calendar</h2>
+          <p class="panel-sub">Schedule trips and view public holidays, festivals, and peak travel dates for the selected year.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div class="cal-year-control"><label for="calYearInput">Year</label><input id="calYearInput" type="number" min="1" step="1" aria-label="Calendar year"></div>
+          <div class="mode-switch" role="group" aria-label="Calendar view">
+            <button type="button" id="calMonthBtn" class="active">Month view</button>
+            <button type="button" id="calYearBtn">Full Year</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cal-legend">
+        <span class="cal-leg-item"><span class="cal-dot hol"></span>Public Holiday / Festival</span>
+        <span class="cal-leg-item"><span class="cal-dot peak"></span>Peak Travel Dates</span>
+        <span class="cal-leg-item"><span class="cal-dot daily"></span>Daily Duty</span>
+        <span class="cal-leg-item"><span class="cal-dot out"></span>Outstation Duty</span>
+      </div>
+      <p id="calDataStatus" class="panel-sub" role="status" style="margin:0 0 12px">Holiday and festival dates update with the selected year.</p>
+
+      <div id="calMonthWrap">
+        <div class="cal-months" id="calMonthPills"></div>
+        <div class="cal-layout">
+          <div class="cal-box">
+            <div class="cal-bar">
+              <h3 id="calTitle"></h3>
+              <div class="cal-bar-nav">
+                <button type="button" id="calPrev" aria-label="Previous month">&lsaquo; Prev</button>
+                <button type="button" id="calNext" aria-label="Next month">Next &rsaquo;</button>
+              </div>
+            </div>
+            <div class="cal-wk"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+          <div class="cal-side" id="calSide"></div>
+        </div>
+      </div>
+
+      <div id="calYearWrap" class="hidden">
+        <div class="cal-year-grid" id="calYearGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vRates" class="hidden">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Companies &amp; rate slabs <span class="mode-pill daily" style="vertical-align:middle;margin-left:6px">Admin only</span></h2>
+          <p class="panel-sub">Agreed charges for each company. Changes apply to new duties; bills already saved keep the rates they were created with.</p>
+        </div>
+      </div>
+      <div class="comp-bar">
+        <div class="cf"><label for="compSel">Company</label><select id="compSel"></select></div>
+        <div class="add"><div style="flex:1"><label for="newComp">Add a company</label><input id="newComp" placeholder="New company name"></div><button id="addComp" class="primary" type="button">Add</button></div>
+      </div>
+      <p id="compMsg" class="panel-sub" style="min-height:20px;margin:0 0 10px"></p>
+      <p class="panel-sub legend"><b>Parking and Toll</b> in every table: <b>At actuals</b> = entered on each trip &nbsp;·&nbsp; <b>Fixed amount</b> = the amount set here is added automatically &nbsp;·&nbsp; <b>Included</b> = not billed.</p>
+      <div class="slab-card">
+        <div class="slab-head"><span class="mode-pill daily">Daily Duty</span><span class="panel-sub" style="margin:0">Packages and extra charges, per vehicle type</span></div>
+        <div class="tw"><table class="rate-table" style="min-width:960px"><thead><tr><th>Type of rental</th><th>8 Hrs / 80 KM (₹)</th><th>4 Hrs / 40 KM (₹)</th><th>Extra hr (₹)</th><th>Extra KM (₹)</th><th>Parking</th><th>Parking (₹)</th><th>Toll</th><th>Toll (₹)</th></tr></thead><tbody id="rowsDaily"></tbody></table></div>
+      </div>
+      <div class="slab-card">
+          <div class="slab-head"><span class="mode-pill air">Airport Transfer</span><span class="panel-sub" style="margin:0">Pickup, drop, parking, and toll rates per vehicle type. Existing rates were carried over as starting values.</span></div>
+        <div class="tw"><table class="rate-table" style="min-width:960px"><thead><tr><th>Type of rental</th><th>Airport pickup (₹)</th><th>Airport drop (₹)</th><th>Parking</th><th>Parking (₹)</th><th>Toll</th><th>Toll (₹)</th></tr></thead><tbody id="rowsAir"></tbody></table></div>
+      </div>
+      <div class="slab-card">
+        <div class="slab-head"><span class="mode-pill out">Outstation</span><span class="panel-sub" style="margin:0">Out of station rates, per vehicle type</span></div>
+        <div class="tw"><table class="rate-table" style="min-width:960px"><thead><tr><th>Type of rental</th><th>Min KM / day</th><th>Rate ₹ / KM</th><th>Allowance / day (₹)</th><th>Night halt (₹)</th><th>Parking</th><th>Parking (₹)</th><th>Toll</th><th>Toll (₹)</th></tr></thead><tbody id="rowsOut"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vNew" class="hidden">
+    <div class="panel">
+      <div class="form-top">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <h2 id="fTitle">New duty</h2>
+          <span id="modePill" class="mode-pill daily">Daily</span>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Duty type">
+          <button type="button" id="swDaily" class="active">Daily Duty</button>
+          <button type="button" id="swOut">Outstation Duty</button>
+          <button type="button" id="swAir">Airport Transfer</button>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <div class="sec">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          Trip details
+        </div>
+        <div class="grid">
+          <div><label for="fSl">Trip sheet number</label><input id="fSl" type="number" min="1"></div>
+          <div><label for="fDate">Date</label><input id="fDate" type="date"></div>
+          <div><label for="fComp">Company</label><select id="fComp"></select></div>
+          <div><label for="fBook">Booking name</label><input id="fBook" placeholder="e.g. Ms. Chandrakala"></div>
+          <div><label for="fParty">Customer name</label><input id="fParty" placeholder="Optional"></div>
+          <div><label for="fPick">Pickup location</label><input id="fPick" placeholder="e.g. Arvi Elegance"></div>
+          <div><label for="fDrop">Drop location</label><input id="fDrop" placeholder="e.g. Delta Electronic City"></div>
+        </div>
+        <datalist id="companies"></datalist>
+      </div>
+
+      <div class="fcard">
+        <div class="sec">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+          Vehicle and driver
+        </div>
+        <div class="grid">
+          <div><label for="fType">Vehicle type</label><select id="fType"></select></div>
+          <div><label for="fReg">Taxi regd. no</label><input id="fReg" placeholder="KA 01 AF 6163"></div>
+          <div><label for="fDrv">Driver’s name</label><input id="fDrv" placeholder="e.g. Manjunath"></div>
+          <div><label for="fPh">Driver contact (optional)</label><input id="fPh" inputmode="tel" placeholder="10-digit mobile"></div>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <div class="sec">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Meter, time &amp; extras
+        </div>
+        <div class="grid">
+          <div><label for="fOK">Opening KM</label><input id="fOK" type="number" min="0"></div>
+          <div><label for="fCK">Closing KM</label><input id="fCK" type="number" min="0"></div>
+          <div><label for="fOT">Opening time</label><input id="fOT" type="time"></div>
+          <div><label for="fCT">Closing time</label><input id="fCT" type="time"></div>
+          <div><label for="fDays">Days</label><input id="fDays" type="number" min="1" value="1"></div>
+          <div><label for="fToll">Toll (₹)</label><input id="fToll" type="number" min="0" value="0"></div>
+          <div><label for="fPark">Parking (₹)</label><input id="fPark" type="number" min="0" value="0"></div>
+          <div><label for="fPermit">Permit (₹)</label><input id="fPermit" type="number" min="0" value="0"></div>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <div class="sec">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8"/></svg>
+          Rates for this duty
+        </div>
+        <p class="panel-sub" style="margin:-2px 0 12px">Rates come from the company agreement and are locked here. Only the admin can change them, under <b>Companies</b>.</p>
+        <div class="grid">
+          <div><label for="fPkg">Package</label><select id="fPkg"><option value="8">8 Hrs / 80 KM</option><option value="4">4 Hrs / 40 KM</option></select></div>
+          <div><label for="rHrs">Hours per day</label><input id="rHrs" type="number" min="1"></div>
+          <div><label for="rKm">KM per day</label><input id="rKm" type="number" min="1"></div>
+          <div><label for="rPkg">Day charge (₹)</label><input id="rPkg" type="number" min="0"></div>
+          <div><label for="rXh">Extra hour (₹)</label><input id="rXh" type="number" min="0"></div>
+          <div><label for="rXk">Extra KM (₹)</label><input id="rXk" type="number" min="0"></div>
+        </div>
+        <div class="grid hidden" id="gAir">
+          <div><label for="fXfer">Transfer type</label><select id="fXfer"><option value="pickup">Airport Pickup</option><option value="drop">Airport Drop</option></select></div>
+          <div><label for="rAir">Airport transfer charge (₹)</label><input id="rAir" type="number"></div>
+        </div>
+        <div class="grid hidden" id="gOut">
+          <div><label for="rOkm">Minimum KM per day</label><input id="rOkm" type="number" min="0"></div>
+          <div><label for="rOrk">Rate per KM (₹)</label><input id="rOrk" type="number" min="0"></div>
+          <div><label for="rOal">Driver allowance per day (₹)</label><input id="rOal" type="number" min="0"></div>
+          <div><label for="rOnh">Night halt per night (₹)</label><input id="rOnh" type="number" min="0"></div>
+        </div>
+      </div>
+
+      <div class="fcard" style="margin-bottom:0">
+        <div class="sec">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Comments / notes
+        </div>
+        <textarea id="fNotes" rows="2" aria-label="Comments or notes" placeholder="Optional. Appears on the bill, e.g. route via, waiting time, special instructions"></textarea>
+      </div>
+
+      <div class="calc" id="calc" aria-live="polite"></div>
+      <div class="actions"><button id="cancel">Cancel</button><button id="save" class="primary">Save and view bill</button></div>
+      <p id="err" style="color:var(--red);text-align:center;margin:4px 0 0;font-weight:600"></p>
+    </div>
+  </section>
+
+  <section id="vBill" class="hidden">
+    <div class="bill-toolbar noprint">
+      <button id="back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to duty log
+      </button>
+      <div class="right-acts">
+        <button id="edit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit
+        </button>
+        <button id="printBtn" class="primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+    <div class="bill" id="bill"></div>
+    <p class="noprint" style="text-align:center;color:var(--muted);font-size:13px;margin-top:14px">Use <b>Print / Save PDF</b> (A4 Portrait) to print or export a clean single-page PDF invoice.</p>
+  </section>
+</div>
+
+<div id="secModal" class="modal-bg noprint hidden" role="dialog" aria-modal="true" aria-labelledby="secTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="secTitle">Account Security</h3>
+      <button type="button" id="closeSec" class="modal-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="secForm">
+      <div id="secMsg" class="ok-msg hidden"></div>
+      <div id="secErr" class="auth-err hidden"></div>
+      <div class="auth-field">
+        <label for="secEmail">Account role</label>
+        <input id="secEmail" type="text" readonly>
+      </div>
+      <div class="auth-field">
+        <label for="secCurPass">Current password</label>
+        <input id="secCurPass" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="auth-field">
+        <label for="secNewUser">Username</label>
+        <input id="secNewUser" type="text" autocomplete="username" required>
+      </div>
+      <div class="auth-field">
+        <label for="secNewPass">New password (min. 6 characters)</label>
+        <input id="secNewPass" type="password" autocomplete="new-password" minlength="6" required>
+      </div>
+      <div class="auth-field">
+        <label for="secConfPass">Confirm new password</label>
+        <input id="secConfPass" type="password" autocomplete="new-password" minlength="6" required>
+      </div>
+      <div class="actions" style="justify-content:flex-end;margin:14px 0 0">
+        <button type="button" id="cancelSec">Cancel</button>
+        <button type="submit" class="primary">Update credentials</button>
+      </div>
+    </form>
+    <div id="staffResetTools" class="hidden" style="border-top:1px solid var(--line);margin-top:18px;padding-top:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div><b>Staff account</b><div class="panel-sub">Username: <span id="staffResetUser"></span></div></div>
+        <button type="button" id="staffResetToggle">Reset staff password</button>
+      </div>
+      <form id="staffResetForm" class="hidden" style="margin-top:16px">
+        <div id="staffResetMsg" class="ok-msg hidden" role="status"></div>
+        <div id="staffResetErr" class="auth-err hidden" role="alert"></div>
+        <div class="auth-field"><label for="staffResetAdminPass">Admin password</label><input id="staffResetAdminPass" type="password" autocomplete="current-password" required></div>
+        <div class="auth-field"><label for="staffNewPass">New staff password (min. 6 characters)</label><input id="staffNewPass" type="password" autocomplete="new-password" minlength="6" required></div>
+        <div class="auth-field"><label for="staffConfirmPass">Confirm new staff password</label><input id="staffConfirmPass" type="password" autocomplete="new-password" minlength="6" required></div>
+        <div class="actions" style="justify-content:flex-end;margin:14px 0 0">
+          <button type="button" id="cancelStaffReset">Cancel</button>
+          <button type="submit" class="primary">Update staff password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/debug.js"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/state.js"></script>
+<script src="js/billing.js"></script>
+<script src="js/seed-demo.js"></script>
+<script src="js/data.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/ui-nav.js"></script>
+<script src="js/ui-list.js"></script>
+<script src="js/ui-reports.js"></script>
+<script src="js/ui-companies.js"></script>
+<script src="js/ui-form.js"></script>
+<script src="js/ui-bill.js"></script>
+<script src="js/holiday-data.js"></script>
+<script src="js/ui-calendar.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/events.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
